@@ -42,8 +42,7 @@ dijo en nombre de Mistorias.
       "scheduledAt": "2026-10-20T19:05:00-05:00",
       "publishedAt": "2026-10-20T19:05:12-05:00",
       "text": "Texto exacto que se envió a Buffer.",
-      "url": "https://mistorias.pe/historias/2026-10-12-…/?utm_source=instagram&utm_medium=social&utm_campaign=2026-10-12-…",
-      "utmCampaign": "2026-10-12-…"
+      "url": "https://mistorias.pe/historias/2026-10-12-…/?utm_source=instagram"
     }
   ]
 }
@@ -70,8 +69,13 @@ genera registro.
 | `scheduledAt`             | ISO 8601 con zona horaria.                                            | Auditar.                                         |
 | `publishedAt`             | ISO 8601, o `null` si `status` es `fallido`.                          | Auditar.                                         |
 | `text`                    | El texto exacto que se envió a Buffer, enlace incluido.               | Auditar lo que se dijo en nombre de Mistorias.   |
-| `url`                     | El enlace con sus parámetros UTM.                                     | Cruzar con las métricas del sitio.               |
-| `utmCampaign`             | El valor de `utm_campaign` (hoy, el slug).                            | Filtrar la analítica sin parsear la URL.         |
+| `url`                     | El enlace con su `utm_source`, la red de origen.                      | Cruzar con las métricas del sitio.               |
+
+El enlace lleva solo `utm_source`. `utm_medium` valdría siempre `social`, y
+`utm_campaign` repetiría el slug, que ya va en la ruta de la historia y volvía el
+enlace largo y difícil de copiar. Por eso el registro no tiene un campo
+`utmCampaign`; el porqué completo está en el
+[ADR 0003 de mistorias-redes-sociales](https://github.com/mistorias/mistorias-redes-sociales/blob/main/docs/adr/0003-flujo-de-difusion-automatica.md).
 
 El flujo no agenda en una red que ya tiene una entrada `difundido`. Un post
 `fallido` no se reintenta solo: queda registrado para que el equipo decida. Si se
