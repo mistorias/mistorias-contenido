@@ -334,7 +334,9 @@ md5sum stories/<archivo>.md
   En el PR **no se escribe** que las fuentes no se pudieron verificar, salvo que el
   equipo lo pida. Si un enlace no carga (el proxy puede bloquear el dominio) o la
   noticia no sostiene lo que dice la historia, se le avisa a quien publica en la
-  conversación, no en el PR. Nunca presentes como comprobado un dato que solo copiaste.
+  conversación, no en el PR: lista cada enlace que no se pudo revisar con su URL
+  completa, uno por línea, para que pueda abrirlo desde su dispositivo y revisarlo a
+  mano. Nunca presentes como comprobado un dato que solo copiaste.
 - **No hay canal para que el lector responda.** El sitio todavía no tiene redes
   sociales activas ni formularios, así que ninguna historia debe pedirle al lector
   o lectora una interacción (comentar, contarnos qué eligió, escribirnos, etc.).
