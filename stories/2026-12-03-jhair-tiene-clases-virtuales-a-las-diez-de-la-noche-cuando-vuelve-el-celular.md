@@ -6,6 +6,9 @@ author: "paolo-carrasco"
 authorship: "escrito-con-ia"
 readingTimeMinutes: 2
 themes: ["fenomeno-el-nino", "calendario-escolar", "clases-virtuales", "conectividad", "ancash"]
+imageAlt: "Noche en una casa de Nuevo Chimbote: un muchacho escribe en su cuaderno sobre la mesa, bajo un foco; detrás, su mamá, con mandil, levanta el celular junto a la ventana enrejada que da al puerto"
+imageCredit: "Mistorias (ilustración generada con Midjourney)"
+imageLicense: "CC BY-NC 4.0"
 ---
 
 ## La historia
