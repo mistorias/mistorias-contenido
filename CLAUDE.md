@@ -329,10 +329,12 @@ md5sum stories/<archivo>.md
   `content/mistorias-contenido/` existe pero está sin inicializar. Escribir ahí no
   commitea nada: git lo trata como gitlink. Para publicar hay que adjuntar este
   repositorio con permiso de escritura y trabajar sobre su propio checkout.
-- **La salida de red está restringida.** Los dominios de las fuentes pueden estar
-  bloqueados por el proxy, así que **no asumas que puedes verificar una cifra**. Si no
-  pudiste abrir la fuente, dilo explícitamente en el PR y deja la verificación al
-  equipo. Nunca presentes como comprobado un dato que solo copiaste.
+- **Verificación de fuentes.** Basta con abrir cada enlace de `## Noticias principales`
+  y confirmar que carga y que lo que dice la historia es coherente con la noticia.
+  En el PR **no se escribe** que las fuentes no se pudieron verificar, salvo que el
+  equipo lo pida. Si un enlace no carga (el proxy puede bloquear el dominio) o la
+  noticia no sostiene lo que dice la historia, se le avisa a quien publica en la
+  conversación, no en el PR. Nunca presentes como comprobado un dato que solo copiaste.
 - **No hay canal para que el lector responda.** El sitio todavía no tiene redes
   sociales activas ni formularios, así que ninguna historia debe pedirle al lector
   o lectora una interacción (comentar, contarnos qué eligió, escribirnos, etc.).
