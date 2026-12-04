@@ -26,9 +26,9 @@ El lunes, Jhair entró a clases a las diez y veinte de la noche. La profesora ha
 
 —¿Y te contesta?
 
-—A las cinco de la mañana le aparecen los dos vistos azules del WhatsApp. Ella también madruga.
+—A las cinco de la mañana le aparecen los dos checks azules de WhatsApp. Ella también madruga.
 
-El martes pasó lo mismo. El miércoles, Marleny salió a trabajar sin el celular. Lo dejó a propósito sobre la mesa, cargado, al lado del cuaderno de Jhair, con un papel: "Clase a las 8. Si llamo, no contestes: estás en clase".
+El martes pasó lo mismo. El miércoles, Marleny salió a trabajar sin el celular. Lo dejó a propósito sobre la mesa, cargado, al lado del cuaderno de Jhair, con un papel: "Tienes clase a las 8. Si me llaman, no contestes: estás en clase".
 
 En la puerta de la planta, una compañera le preguntó cómo iba a saber si su hijo estaba bien.
 
