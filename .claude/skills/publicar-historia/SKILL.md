@@ -68,8 +68,10 @@ Estructura de `CONTRIBUTING.md`: SIENTE → ENTIENDE → ACTÚA, con `## La hist
 menos 2 de los 3 pilares, idealmente los 3.
 
 Cada fuente va enlazada e **identificada por lo que es**, con sus límites y posibles
-sesgos. Aplica CLAUDE.md §6. **No hay red de verificación de cifras**: si una fuente
-estaba bloqueada, dilo; no presentes como comprobado lo que solo copiaste (§10).
+sesgos. Aplica CLAUDE.md §6. Abre cada enlace y confirma que la noticia
+sostiene lo que dice la historia; si uno no carga o no coincide, avísale al usuario en
+la conversación, no en el PR, con la URL completa de cada enlace para que lo revise a
+mano (§10).
 
 Todavía **no escribas el `summary`** (paso 6).
 
