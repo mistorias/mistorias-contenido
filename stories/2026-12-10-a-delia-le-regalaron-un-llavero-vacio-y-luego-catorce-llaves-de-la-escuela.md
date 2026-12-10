@@ -1,6 +1,6 @@
 ---
-title: "A Delia le regalaron un llavero vacío, y luego catorce llaves de la escuela"
-summary: "Hernán le cuelga a Delia las catorce llaves de la escuela para que vea cuánto pesan. Ella lleva once años enseñando a leer en Luya, y si nadie postula, quizá marzo empiece sin director."
+title: "A Delia le regalaron un llavero y luego las llaves de la escuela"
+summary: "Hernán le cuelga a Delia las llaves de la escuela para que vea cuánto pesan. Ella lleva once años enseñando a leer en Luya, y si nadie postula, quizá marzo empiece sin director."
 date: "2026-12-10"
 author: "paolo-carrasco"
 authorship: "escrito-con-ia"
