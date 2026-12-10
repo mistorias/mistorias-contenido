@@ -33,7 +33,11 @@ jobs:
     uses: mistorias/mistorias-web/.github/workflows/politica-semver.yml@83a69be639f254936da8de3c29016bbe2ca0f989
     with:
       tools-ref: 83a69be639f254936da8de3c29016bbe2ca0f989
-      bot-logins: ${{ vars.CONTENT_BOT_LOGIN }}
+      # Con la variable sin definir, `vars.CONTENT_BOT_LOGIN` no es un texto vacío sino
+      # nulo, y una entrada `required` que recibe nulo cuenta como no entregada: el
+      # workflow ni arranca ("No jobs were run"). `sin-configurar` es un login que
+      # nadie tiene, así que la política no se aplica a nadie: sigue apagada.
+      bot-logins: ${{ vars.CONTENT_BOT_LOGIN || 'sin-configurar' }}
       protected-patterns: >-
         [".github/**", ".claude/**", "CLAUDE.md", "CONTRIBUTING.md", "TEMAS.md",
         "package.json", "package-lock.json", "pnpm-lock.yaml", "scripts/**",
