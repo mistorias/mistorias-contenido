@@ -26,6 +26,22 @@ La revisión de dependencias nuevas (`dependency-review-action`) se agrega cuand
 grafo de dependencias esté activo en este repositorio: sin él, la API de GitHub
 responde 403 y el job falla.
 
+## Política SemVer: qué se fusiona solo
+
+El check `politica-semver` (`.github/workflows/politica-semver.yml`) decide si un PR del
+bot se fusiona solo o espera a una persona. La regla vive una sola vez, en mistorias-web
+([ADR 0039](https://github.com/mistorias/mistorias-web/blob/main/docs/adr/0039-politica-semver.md)),
+y este repositorio la llama fijada por SHA, con sus propias rutas:
+
+- **Se fusiona solo:** una subida `patch` (una corrección) sin rutas protegidas y con todo en verde.
+- **Espera tu aprobación:** una historia nueva (`minor`), un cambio que no llega a los lectores
+  (`none`), uno mayor (`major`), o cualquiera que toque `.github/`, `.claude/`, `scripts/`, `authors/`,
+  `plantillas/`, `CLAUDE.md`, `CONTRIBUTING.md`, `TEMAS.md` o los archivos de dependencias.
+  Aprobar la imagen de una historia es esa aprobación.
+- **Apagado hasta configurar:** sin la variable de repositorio `CONTENT_BOT_LOGIN`
+  (`mistorias-contenido-bot[bot]`) el check termina en verde sin evaluar.
+- **Actualizar la regla:** cambiar el SHA en `uses` y en `tools-ref` a la vez, con un commit nuevo de mistorias-web.
+
 Las excepciones a zizmor, si hicieran falta, irían en `.github/zizmor.yml` con su
 motivo. Los checks de frontmatter, auditoría y subida SemVer de este repositorio
 se agregan en los siguientes conjuntos de cambios; el diagrama del flujo completo
