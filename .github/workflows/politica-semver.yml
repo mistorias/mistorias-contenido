@@ -1,0 +1,41 @@
+name: Política SemVer
+
+# Check requerido `politica-semver`. Decide si un PR del bot puede fusionarse
+# solo (subida patch, sin rutas protegidas) o espera a una persona (none, minor,
+# major, ruta protegida). Una historia nueva es minor: la fusiona tu aprobación,
+# que es también la revisión de la imagen. Para los PRs de personas pasa sin evaluar.
+#
+# La regla vive en mistorias-web (ADR 0039), una sola vez: este workflow solo la
+# llama, fijada por SHA, con las rutas de este repositorio. Para actualizarla se
+# cambia el SHA en `uses` y en `tools-ref`, juntos, con el commit nuevo de
+# mistorias-web.
+#
+# Apagado hasta definir la variable de repositorio CONTENT_BOT_LOGIN (el login del
+# App, `<slug>[bot]`): sin ella el check termina en verde sin evaluar.
+#
+# `pull_request_target` corre el workflow de la rama base, así que un PR no puede
+# reescribir la regla con la que se lo juzga. No se baja ni se ejecuta código del PR.
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions: {}
+
+jobs:
+  politica-semver:
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+    uses: mistorias/mistorias-web/.github/workflows/politica-semver.yml@83a69be639f254936da8de3c29016bbe2ca0f989
+    with:
+      tools-ref: 83a69be639f254936da8de3c29016bbe2ca0f989
+      bot-logins: ${{ vars.CONTENT_BOT_LOGIN }}
+      protected-patterns: >-
+        [".github/**", ".claude/**", "CLAUDE.md", "CONTRIBUTING.md", "TEMAS.md",
+        "package.json", "package-lock.json", "pnpm-lock.yaml", "scripts/**",
+        "authors/**", "plantillas/**"]
+      minor-when-added: '["stories/*.md"]'
