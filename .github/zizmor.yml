@@ -1,0 +1,10 @@
+# Configuración de zizmor, el auditor de workflows. Cada excepción dice por qué
+# existe: una excepción sin motivo es una puerta abierta.
+rules:
+  dangerous-triggers:
+    ignore:
+      # politica-semver.yml usa pull_request_target a propósito: es lo que hace que
+      # la regla se ejecute desde la rama base y un PR no pueda reescribirla. El job
+      # no baja ni ejecuta código del PR (solo lee datos por la API de GitHub), sus
+      # permisos son de solo lectura y no recibe secretos.
+      - politica-semver.yml
