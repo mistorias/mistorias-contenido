@@ -13,6 +13,11 @@ name: Política SemVer
 # Apagado hasta definir la variable de repositorio CONTENT_BOT_LOGIN (el login del
 # App, `<slug>[bot]`): sin ella el check termina en verde sin evaluar.
 #
+# Solo aprueba quien está en el secreto POLICY_APPROVERS de este repositorio
+# (logins separados por coma). Es un secreto y no una variable porque los logs de
+# Actions son públicos e imprimen el entorno de cada paso; el check además
+# enmascara esos logins. Sin el secreto, nadie puede aprobar.
+#
 # `pull_request_target` corre el workflow de la rama base, así que un PR no puede
 # reescribir la regla con la que se lo juzga. No se baja ni se ejecuta código del PR.
 
@@ -26,20 +31,24 @@ permissions: {}
 
 jobs:
   politica-semver:
+    # `actions: write` es para el trabajo `reintentar` de la regla: tras una
+    # aprobación re-ejecuta la corrida roja de `pull_request_target`. Un workflow
+    # reutilizable no puede tener más permisos que su llamada.
     permissions:
+      actions: write
       contents: read
       pull-requests: read
       issues: read
-    uses: mistorias/mistorias-web/.github/workflows/politica-semver.yml@83a69be639f254936da8de3c29016bbe2ca0f989
+    uses: mistorias/mistorias-web/.github/workflows/politica-semver.yml@eff36bdb9f261c8906f06e7a30d65f11ded402d5
     with:
-      tools-ref: 83a69be639f254936da8de3c29016bbe2ca0f989
-      # Con la variable sin definir, `vars.CONTENT_BOT_LOGIN` no es un texto vacío sino
-      # nulo, y una entrada `required` que recibe nulo cuenta como no entregada: el
-      # workflow ni arranca ("No jobs were run"). `sin-configurar` es un login que
-      # nadie tiene, así que la política no se aplica a nadie: sigue apagada.
+      tools-ref: eff36bdb9f261c8906f06e7a30d65f11ded402d5
+      # `sin-configurar` es un login que nadie tiene: con la variable sin definir, la
+      # entrada obligatoria recibe un valor y la política no se aplica a nadie.
       bot-logins: ${{ vars.CONTENT_BOT_LOGIN || 'sin-configurar' }}
       protected-patterns: >-
         [".github/**", ".claude/**", "CLAUDE.md", "CONTRIBUTING.md", "TEMAS.md",
         "package.json", "package-lock.json", "pnpm-lock.yaml", "scripts/**",
         "authors/**", "plantillas/**"]
       minor-when-added: '["stories/*.md"]'
+    secrets:
+      POLICY_APPROVERS: ${{ secrets.POLICY_APPROVERS }}

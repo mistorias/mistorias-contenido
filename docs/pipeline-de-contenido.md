@@ -38,6 +38,10 @@ y este repositorio la llama fijada por SHA, con sus propias rutas:
   (`none`), uno mayor (`major`), o cualquiera que toque `.github/`, `.claude/`, `scripts/`, `authors/`,
   `plantillas/`, `CLAUDE.md`, `CONTRIBUTING.md`, `TEMAS.md` o los archivos de dependencias.
   Aprobar la imagen de una historia es esa aprobación.
+- **Quién aprueba:** solo quien está en el secreto de repositorio `POLICY_APPROVERS`
+  (logins separados por coma), con una cuenta de persona, permiso de escritura y sobre el
+  último commit. Es un secreto porque los logs de Actions son públicos; el check enmascara
+  esos logins. Sin el secreto, nadie puede aprobar.
 - **Apagado hasta configurar:** sin la variable de repositorio `CONTENT_BOT_LOGIN`
   (`mistorias-contenido-bot[bot]`) el check termina en verde sin evaluar.
 - **Actualizar la regla:** cambiar el SHA en `uses` y en `tools-ref` a la vez, con un commit nuevo de mistorias-web.
