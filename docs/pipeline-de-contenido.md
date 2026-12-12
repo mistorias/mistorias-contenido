@@ -42,14 +42,18 @@ y este repositorio la llama fijada por SHA, con sus propias rutas:
   (logins separados por coma), con una cuenta de persona, permiso de escritura y sobre el
   último commit. Es un secreto porque los logs de Actions son públicos; el check enmascara
   esos logins. Sin el secreto, nadie puede aprobar.
-- **Apagado hasta configurar:** sin la variable de repositorio `CONTENT_BOT_LOGIN`
-  (`mistorias-contenido-bot[bot]`) el check termina en verde sin evaluar.
+- **Sin configurar, todo espera:** sin la variable de repositorio `CONTENT_BOT_LOGIN`
+  (`mistorias-contenido-bot[bot]`) no se sabe qué PR es del bot, y todo PR queda en rojo
+  hasta que lo apruebe una persona.
+- **Más de 30 commits:** un PR del bot así no se lee commit por commit; queda en rojo
+  aunque sea `patch` hasta que lo apruebe una persona.
 - **Actualizar la regla:** cambiar el SHA en `uses` y en `tools-ref` a la vez, con un commit nuevo de mistorias-web.
 
 Las excepciones a zizmor, si hicieran falta, irían en `.github/zizmor.yml` con su
 motivo. Los checks de frontmatter, auditoría y subida SemVer de este repositorio
 se agregan en los siguientes conjuntos de cambios; el diagrama del flujo completo
-está en [fabrica.svg](https://github.com/mistorias/mistorias-web/blob/main/docs/fabrica.svg).
+está en [fabrica.svg](https://github.com/mistorias/mistorias-web/blob/main/docs/fabrica.svg), y
+la explicación completa en [fabrica.md](https://github.com/mistorias/mistorias-web/blob/main/docs/fabrica.md).
 
 ## Correr los pasos en local
 

@@ -3,15 +3,17 @@ name: Política SemVer
 # Check requerido `politica-semver`. Decide si un PR del bot puede fusionarse
 # solo (subida patch, sin rutas protegidas) o espera a una persona (none, minor,
 # major, ruta protegida). Una historia nueva es minor: la fusiona tu aprobación,
-# que es también la revisión de la imagen. Para los PRs de personas pasa sin evaluar.
+# que es también la revisión de la imagen. Un PR del bot con más de 30 commits
+# también espera a una persona. Para los PRs de personas pasa sin evaluar.
 #
 # La regla vive en mistorias-web (ADR 0039), una sola vez: este workflow solo la
 # llama, fijada por SHA, con las rutas de este repositorio. Para actualizarla se
 # cambia el SHA en `uses` y en `tools-ref`, juntos, con el commit nuevo de
 # mistorias-web.
 #
-# Apagado hasta definir la variable de repositorio CONTENT_BOT_LOGIN (el login del
-# App, `<slug>[bot]`): sin ella el check termina en verde sin evaluar.
+# La variable de repositorio CONTENT_BOT_LOGIN (el login del App, `<slug>[bot]`)
+# le dice qué PR es del bot. Sin ella no se sabe, y todo PR queda en rojo hasta que
+# lo apruebe una persona: borrar la variable no apaga la política en silencio.
 #
 # Solo aprueba quien está en el secreto POLICY_APPROVERS de este repositorio
 # (logins separados por coma). Es un secreto y no una variable porque los logs de
@@ -39,12 +41,12 @@ jobs:
       contents: read
       pull-requests: read
       issues: read
-    uses: mistorias/mistorias-web/.github/workflows/politica-semver.yml@eff36bdb9f261c8906f06e7a30d65f11ded402d5
+    uses: mistorias/mistorias-web/.github/workflows/politica-semver.yml@787c53371cc302fa7cd36b26a8822c7fef7320ea
     with:
-      tools-ref: eff36bdb9f261c8906f06e7a30d65f11ded402d5
-      # `sin-configurar` es un login que nadie tiene: con la variable sin definir, la
-      # entrada obligatoria recibe un valor y la política no se aplica a nadie.
-      bot-logins: ${{ vars.CONTENT_BOT_LOGIN || 'sin-configurar' }}
+      tools-ref: 787c53371cc302fa7cd36b26a8822c7fef7320ea
+      # Sin valor de respaldo: uno inventado haría pasar sin evaluar a todo PR si
+      # alguien borra la variable. Vacía, la política pide aprobación en todo PR.
+      bot-logins: ${{ vars.CONTENT_BOT_LOGIN }}
       protected-patterns: >-
         [".github/**", ".claude/**", "CLAUDE.md", "CONTRIBUTING.md", "TEMAS.md",
         "package.json", "package-lock.json", "pnpm-lock.yaml", "scripts/**",
