@@ -1,0 +1,98 @@
+name: Evaluar la política SemVer
+
+# Publica el check requerido `politica-semver` sobre el último commit del PR.
+# Decide si un PR del bot puede fusionarse solo (subida patch, sin rutas
+# protegidas) o espera a una persona. Una historia nueva es minor: la fusiona una
+# aprobación, que es también la revisión de la imagen. Para los PRs de personas y
+# de Dependabot pasa sin evaluar.
+#
+# La regla vive en mistorias-web (ADR 0039 y 0042), una sola vez: este workflow
+# baja su script fijado por SHA y le pasa las rutas de este repositorio. Para
+# actualizarla se cambia el SHA del checkout, a mano: Dependabot no lo mueve.
+#
+# Cuándo corre: `pull_request_target`, al abrir o cambiar el PR, y `workflow_run`
+# de "Reseña registrada", al aprobar o descartar una reseña. Los dos ejecutan este
+# archivo tal como está en main: un PR no puede reescribir la regla con la que se
+# lo juzga. No se baja ni se ejecuta código del PR.
+#
+# El check lo firma el App de la política, no GitHub Actions, y el ruleset lo exige
+# de ese App. Su llave vive en el environment `politica`, que solo admite la rama
+# main: un workflow que corre desde la rama de un PR no la puede leer.
+#
+# Sin la variable CONTENT_BOT_LOGIN (el login del App del bot, `<slug>[bot]`) no se
+# sabe qué PR es del bot, y todo PR queda en rojo hasta que lo apruebe una persona.
+# Solo aprueba quien está en el secreto POLICY_APPROVERS (logins separados por
+# coma). Es un secreto porque los logs de Actions son públicos e imprimen el
+# entorno de cada paso; el check además enmascara esos logins.
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  workflow_run:
+    workflows: ["Reseña registrada"]
+    types: [completed]
+
+permissions: {}
+
+# Una evaluación por PR a la vez; la que espera en cola es la más reciente, y lee
+# el estado del PR cuando arranca.
+concurrency:
+  group: evaluar-politica-${{ github.event.pull_request.number || github.event.workflow_run.pull_requests[0].number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  evaluar:
+    name: Evaluar la política SemVer
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: politica
+    # El token de Actions solo lee; el check se escribe con el token del App.
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+    steps:
+      - name: Checkout del script de la política
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: mistorias/mistorias-web
+          ref: 07c72352fda8184aa70b4b87715d2527668e8055
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Token del App de la política
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.POLICY_APP_CLIENT_ID }}
+          private-key: ${{ secrets.POLICY_APP_PRIVATE_KEY }}
+          # Solo lo que escribe: el check.
+          permission-checks: write
+
+      - name: Evaluar y publicar el check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          POLICY_TOKEN: ${{ steps.app.outputs.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number || github.event.workflow_run.pull_requests[0].number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha }}
+          HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          BOT_LOGINS: ${{ vars.CONTENT_BOT_LOGIN }}
+          APPROVERS: ${{ secrets.POLICY_APPROVERS }}
+          CHECK_NAME: politica-semver
+          # Todo lo que no es una historia ni su imagen: los archivos de la raíz, los
+          # que empiezan con punto y los que guían a los agentes en cualquier carpeta,
+          # y el registro de difusión, que solo escribe el bot de redes.
+          POLICY_PROTECTED: >-
+            ["*", ".*/**", "**/.*", "**/.*/**", "**/CLAUDE.md", "**/AGENTS.md",
+            "docs/**", "scripts/**", "authors/**", "plantillas/**",
+            "stories/*/difusion.json"]
+          # Una imagen nueva también la revisa una persona.
+          POLICY_MINOR_WHEN_ADDED: '["stories/*.md", "stories/*/principal.jpg"]'
+        run: node scripts/check-merge-policy.ts

@@ -3,8 +3,9 @@
 rules:
   dangerous-triggers:
     ignore:
-      # politica-semver.yml usa pull_request_target a propósito: es lo que hace que
-      # la regla se ejecute desde la rama base y un PR no pueda reescribirla. El job
-      # no baja ni ejecuta código del PR (solo lee datos por la API de GitHub), sus
-      # permisos son de solo lectura y no recibe secretos.
-      - politica-semver.yml
+      # evaluar-politica.yml usa pull_request_target y workflow_run a propósito: los
+      # dos ejecutan el workflow de main, así que un PR no puede reescribir la regla
+      # con la que se lo juzga. El job no baja ni ejecuta código del PR (solo lee
+      # datos por la API de GitHub) y su token de Actions es de solo lectura. La
+      # llave del App solo publica el check y vive en un environment de main.
+      - evaluar-politica.yml
