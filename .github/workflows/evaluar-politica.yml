@@ -56,7 +56,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: mistorias/mistorias-web
-          ref: 07c72352fda8184aa70b4b87715d2527668e8055
+          ref: 1335571c6924e994504c38b8f47a52be3417346f
           persist-credentials: false
 
       - name: Set up Node.js
@@ -93,6 +93,10 @@ jobs:
             ["*", ".*/**", "**/.*", "**/.*/**", "**/CLAUDE.md", "**/AGENTS.md",
             "docs/**", "scripts/**", "authors/**", "plantillas/**",
             "stories/*/difusion.json"]
+          # Lo único que llega a quien lee: corregirlo es patch.
+          POLICY_READER_FACING: '["stories/*.md", "stories/*/principal.jpg"]'
           # Una imagen nueva también la revisa una persona.
           POLICY_MINOR_WHEN_ADDED: '["stories/*.md", "stories/*/principal.jpg"]'
+          # Quitar o renombrar una historia deja sin destino a su dirección pública.
+          POLICY_MAJOR_WHEN_REMOVED: '["stories/*.md"]'
         run: node scripts/check-merge-policy.ts

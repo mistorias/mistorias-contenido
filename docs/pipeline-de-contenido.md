@@ -47,15 +47,14 @@ flowchart TD
     aprobada -- "no" --> rojo["Check en rojo:<br/>espera a una persona"]
 ```
 
-- **Se fusiona solo:** una subida `patch` (una corrección) sin rutas protegidas y con todo en verde.
+- **Se fusiona solo:** corregir una historia o reemplazar su imagen (`patch`), sin tocar rutas
+  protegidas y con todo en verde.
 - **Espera tu aprobación:** una historia nueva o una imagen nueva (`minor`), un cambio que no
-  llega a los lectores (`none`), uno mayor (`major`), o cualquiera que toque algo más que
+  llega a los lectores (`none`), quitar o renombrar una historia (`major`, porque su dirección
+  pública deja de existir), o cualquiera que toque algo más que
   historias e imágenes: los archivos de la raíz, los que empiezan con punto (`.github/`,
   `.claude/`), `docs/`, `scripts/`, `authors/`, `plantillas/`, los `difusion.json` y todo
   `CLAUDE.md` o `AGENTS.md`. Aprobar la imagen de una historia es esa aprobación.
-- **Por ahora, corregir una historia también espera:** la regla fijada cuenta todo `.md` como
-  documentación (`none`). Deja de esperar cuando se fije la versión de mistorias-web que
-  acepta las rutas que llegan a quien lee.
 - **Quién aprueba:** solo quien está en el secreto de repositorio `POLICY_APPROVERS`
   (logins separados por coma), con una cuenta de persona, permiso de escritura y sobre el
   último commit. Es un secreto porque los logs de Actions son públicos; el check enmascara
