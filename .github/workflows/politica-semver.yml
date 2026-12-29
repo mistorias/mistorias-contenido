@@ -41,7 +41,7 @@ jobs:
       contents: read
       pull-requests: read
       issues: read
-    uses: mistorias/mistorias-web/.github/workflows/politica-semver.yml@fd4cfabdfc709a214cd3eb66e21a212270603807
+    uses: mistorias/mistorias-web/.github/workflows/politica-semver.yml@f7af59c031e07355abd5c3dbcf4ffb5868a3c1c3
     with:
       tools-ref: 787c53371cc302fa7cd36b26a8822c7fef7320ea
       # Sin valor de respaldo: uno inventado haría pasar sin evaluar a todo PR si
