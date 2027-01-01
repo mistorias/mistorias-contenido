@@ -28,16 +28,33 @@ responde 403 y el job falla.
 
 ## Política SemVer: qué se fusiona solo
 
-El check `politica-semver` (`.github/workflows/politica-semver.yml`) decide si un PR del
+El check `politica-semver` (`.github/workflows/evaluar-politica.yml`) decide si un PR del
 bot se fusiona solo o espera a una persona. La regla vive una sola vez, en mistorias-web
 ([ADR 0039](https://github.com/mistorias/mistorias-web/blob/main/docs/adr/0039-politica-semver.md)),
-y este repositorio la llama fijada por SHA, con sus propias rutas:
+y este repositorio baja su script fijado por SHA y le pasa sus propias rutas:
 
-- **Se fusiona solo:** una subida `patch` (una corrección) sin rutas protegidas y con todo en verde.
-- **Espera tu aprobación:** una historia nueva (`minor`), un cambio que no llega a los lectores
-  (`none`), uno mayor (`major`), o cualquiera que toque `.github/`, `.claude/`, `scripts/`, `authors/`,
-  `plantillas/`, `CLAUDE.md`, `CONTRIBUTING.md`, `TEMAS.md` o los archivos de dependencias.
-  Aprobar la imagen de una historia es esa aprobación.
+```mermaid
+flowchart TD
+    pr["Se abre o cambia un PR"] --> evalua
+    resena["Alguien aprueba o descarta una reseña"] --> aviso["Reseña registrada<br/>(sin permisos ni secretos)"]
+    aviso --> evalua["Evaluar la política<br/>(corre el workflow de main)"]
+    evalua --> bot{"¿Es del bot?"}
+    bot -- "no" --> verde["Check en verde"]
+    bot -- "sí" --> sola{"¿Es patch y no toca<br/>rutas protegidas?"}
+    sola -- "sí" --> verde
+    sola -- "no" --> aprobada{"¿La aprobó alguien de la lista,<br/>sobre el último commit?"}
+    aprobada -- "sí" --> verde
+    aprobada -- "no" --> rojo["Check en rojo:<br/>espera a una persona"]
+```
+
+- **Se fusiona solo:** corregir una historia o reemplazar su imagen (`patch`), sin tocar rutas
+  protegidas y con todo en verde.
+- **Espera tu aprobación:** una historia nueva o una imagen nueva (`minor`), un cambio que no
+  llega a los lectores (`none`), quitar o renombrar una historia (`major`, porque su dirección
+  pública deja de existir), o cualquiera que toque algo más que
+  historias e imágenes: los archivos de la raíz, los que empiezan con punto (`.github/`,
+  `.claude/`), `docs/`, `scripts/`, `authors/`, `plantillas/`, los `difusion.json` y todo
+  `CLAUDE.md` o `AGENTS.md`. Aprobar la imagen de una historia es esa aprobación.
 - **Quién aprueba:** solo quien está en el secreto de repositorio `POLICY_APPROVERS`
   (logins separados por coma), con una cuenta de persona, permiso de escritura y sobre el
   último commit. Es un secreto porque los logs de Actions son públicos; el check enmascara
@@ -47,7 +64,13 @@ y este repositorio la llama fijada por SHA, con sus propias rutas:
   hasta que lo apruebe una persona.
 - **Más de 30 commits:** un PR del bot así no se lee commit por commit; queda en rojo
   aunque sea `patch` hasta que lo apruebe una persona.
-- **Actualizar la regla:** cambiar el SHA en `uses` y en `tools-ref` a la vez, con un commit nuevo de mistorias-web.
+- **Quién firma el check:** el App de la política, no GitHub Actions, y el ruleset de `main` lo
+  exige de ese App ([ADR 0042](https://github.com/mistorias/mistorias-web/blob/main/docs/adr/0042-el-check-de-la-politica-lo-firma-un-app-propio.md)).
+  Su llave (`POLICY_APP_PRIVATE_KEY`) y su identificador (`POLICY_APP_CLIENT_ID`) viven en el
+  environment `politica`, que solo admite la rama `main`. Sin ellos no se publica el check y
+  el PR queda bloqueado, nunca aprobado por omisión.
+- **Actualizar la regla:** cambiar el SHA del checkout en `evaluar-politica.yml` por un commit
+  nuevo de `main` de mistorias-web. Es a mano: Dependabot no lo mueve.
 
 Las excepciones a zizmor, si hicieran falta, irían en `.github/zizmor.yml` con su
 motivo. Los checks de frontmatter, auditoría y subida SemVer de este repositorio
